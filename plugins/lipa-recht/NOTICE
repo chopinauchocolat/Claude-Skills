@@ -1,0 +1,16 @@
+Dieses Plugin enthält angepasste Fassungen von Workflows aus
+https://github.com/open-legal-products/mike-workflows (MIT-Lizenz, siehe LICENSE).
+
+Upstream-Autoren:
+- Open Legal Products: proofread, compare-documents, extract-key-terms
+- Anna Guo: issues-list-draft
+- Wieslaw Mazur / MateMatic Solutions (EU GDPR Pack, Legal Verification Pack, MIT)
+
+Einige Workflows des Legal Verification Pack sind ihrerseits Bearbeitungen von
+Skills aus lawvable/awesome-legal-skills (Apache-2.0) bzw. nutzen die Methode von
+DISC-LawLLM (Apache-2.0). Die Hinweise stehen im Abschnitt "Attribution" der
+jeweiligen SKILL.md und dürfen nicht entfernt werden.
+
+Änderungen durch Linden Partners: deutsche Beschreibungen und Auslöser,
+Abschnitt "Einsatz bei Linden Partners", Hinweise zu BDSG und Berufsrecht,
+umbenannte Skill-Namen.
