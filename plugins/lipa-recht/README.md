@@ -1,6 +1,6 @@
 # lipa-recht – Org-Plugin für Claude Desktop 3P
 
-13 juristische Skills, angepasst aus den MIT-lizenzierten Mike-Workflows
+14 Skills (13 juristische plus mandatskontext), angepasst aus den MIT-lizenzierten Mike-Workflows
 (`open-legal-products/mike-workflows`, Stand 26.11.2026).
 
 ## Status
