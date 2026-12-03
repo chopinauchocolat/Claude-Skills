@@ -3,7 +3,7 @@ name: aktenwissen
 description: "Gedächtnis pro Akte (Pilot): Stand einer Akte aus dem Ordner „Claude Memory (Pilot)“ laden, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen, sobald eine Akte, ein Aktenzeichen, ein Mandant oder ein Mandat genannt wird und Kontext hilft, und bei: /aktenwissen, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren."
 license: "MIT"
 metadata:
-  lipa-version: "1.0.0"
+  lipa-version: "1.1.0"
   status: "Pilot"
 ---
 # Gedächtnis pro Akte (/aktenwissen)
@@ -41,7 +41,11 @@ aktualisiert: <JJJJ-MM-TT HH:MM>, <nachname>
 Mache die Prüfungen nacheinander. Wenn eine Prüfung fehlschlägt, stoppe und tue nur, was dort steht.
 
 1. **Akte bestimmen.** Nimm das Aktenzeichen aus dem Aufruf (`/aktenwissen <Aktenzeichen>`) oder aus dem Gespräch. Wenn es fehlt oder nicht eindeutig ist, frage danach. Rate nicht.
-2. **Nachname bestimmen.** Nimm den Nachnamen des angemeldeten Nutzers, wenn er in der Sitzung sicher bekannt ist. Sonst frage einmal danach. Schreibe ihn im Dateinamen klein, ohne Leerzeichen, Umlaute als ae, oe, ue, ß als ss. Beispiel: „Müller“ wird `mueller`. Wenn im Ordner `log/` schon Dateien einer anderen Person mit demselben Nachnamen liegen, hänge den ersten Buchstaben des Vornamens an, zum Beispiel `mueller-a`.
+2. **Namen bestimmen.** Du brauchst den vollen Namen (Vorname und Nachname) für die Zeile `autor:` der Gedächtnisdatei und den Nachnamen für den Dateinamen.
+   - **Ist der Microsoft-365-Connector verbunden:** Rufe das Profil des angemeldeten Nutzers ab (`get_me`). Nimm daraus den Anzeigenamen (`displayName`) als vollen Namen. Beachte beide Schreibweisen „Vorname Nachname“ und „Nachname, Vorname“. Frage nicht nach.
+   - **Ist der Connector nicht verbunden oder liefert er keinen Namen:** In der Kanzlei entspricht der Kurzname des macOS-Benutzerordners (`/Users/<kurzname>/`) dem Nachnamen. Nimm diesen Kurznamen ohne Rückfrage als Nachnamen. Den Vornamen kennst du dann nicht. Frage einmal danach, bevor du eine neue Gedächtnisdatei anlegst. Ist der Kurzname offensichtlich kein Nachname (zum Beispiel `admin`, `user`, `test` oder eine Zahl), frage einmal nach dem vollen Namen.
+   - **Dateiname:** Schreibe den Nachnamen klein, ohne Leerzeichen, Umlaute als ae, oe, ue, ß als ss. Beispiel: „Müller“ wird `mueller`.
+   - **Namensgleichheit prüfen.** Liegt in `log/` schon eine Datei `JJJJ-MM-TT_<nachname>.md`, vergleiche die Zeile `autor:` mit dem vollen Namen des Nutzers. Gehört die Datei einer anderen Person, hänge den ersten Buchstaben des Vornamens an, zum Beispiel `mueller-a`, und nutze diese Form für alle weiteren Dateien dieser Person. Fehlt die Zeile `autor:` und kannst du es nicht klären, frage den Nutzer, ob die Datei von ihm stammt.
 3. **Ordnerfreigabe prüfen.** Prüfe, ob du einen Ordner lesen kannst, dessen Name `Claude Memory (Pilot)` enthält. Suche unter `~/Library/CloudStorage/` und in den Ordnern, die für diese Sitzung freigegeben sind.
    - Kein Zugriff: Sage dem Nutzer, dass Claude den Ordner nicht sehen kann. Gib ihm diese Schritte: In Claude auf „+“ klicken, „Ordner hinzufügen“ wählen, im Finder unter OneDrive den Ordner „Claude Memory (Pilot)“ wählen. Dann `/aktenwissen` neu starten. Wenn das nicht geht: IT-Ticket. Stoppe.
 4. **Memory-Ordner prüfen.** Wenn OneDrive gar keinen Ordner `Claude Memory (Pilot)` enthält, ist er nicht verknüpft. Gib dem Nutzer diesen Link: https://lindenpartnerseu.sharepoint.com/sites/lindenpartners.eu/Freigegebene%20Dokumente/Claude%20Memory%20(Pilot)
@@ -124,6 +128,8 @@ Eine Sitzung hat kein festes Ende. Halte darum das Gedächtnis **laufend** aktue
 - Schreibe nur in die **eigene** Datei von heute. Ändere nie die Datei einer anderen Person. Ändere `CLAUDE.md` nur im Schritt „Zusammenfassung aktualisieren“.
 
 Format eines Eintrags in der Gedächtnisdatei:
+
+Jede neue Gedächtnisdatei beginnt mit der Zeile `autor: <Vorname Nachname>`, damit Namensgleichheiten erkennbar sind. Danach folgen die Einträge:
 
 ```markdown
 ## HH:MM <typ>
