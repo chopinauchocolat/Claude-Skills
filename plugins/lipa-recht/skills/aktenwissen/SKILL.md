@@ -1,12 +1,12 @@
 ---
-name: apmem
-description: "Gedächtnis pro Akte (Pilot): Stand einer Akte aus dem Ordner „Claude Memory (Pilot)“ laden, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen, sobald eine Akte, ein Aktenzeichen, ein Mandant oder ein Mandat genannt wird und Kontext hilft, und bei: /apmem, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren."
+name: aktenwissen
+description: "Gedächtnis pro Akte (Pilot): Stand einer Akte aus dem Ordner „Claude Memory (Pilot)“ laden, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen, sobald eine Akte, ein Aktenzeichen, ein Mandant oder ein Mandat genannt wird und Kontext hilft, und bei: /aktenwissen, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren."
 license: "MIT"
 metadata:
   lipa-version: "1.0.0"
   status: "Pilot"
 ---
-# Gedächtnis pro Akte (/apmem)
+# Gedächtnis pro Akte (/aktenwissen)
 
 Zu jeder Akte gibt es ein gemeinsames Gedächtnis. Alle Personen auf der Akte lesen es. Jede Person schreibt nur in ihre eigene Gedächtnisdatei. So weiß Claude bei jeder Person, was auf dem Mandat schon geschehen ist.
 
@@ -38,12 +38,12 @@ aktualisiert: <JJJJ-MM-TT HH:MM>, <kürzel>
 
 Mache die Prüfungen nacheinander. Wenn eine Prüfung fehlschlägt, stoppe und tue nur, was dort steht.
 
-1. **Akte bestimmen.** Nimm das Aktenzeichen aus dem Aufruf (`/apmem <Aktenzeichen>`) oder aus dem Gespräch. Wenn es fehlt oder nicht eindeutig ist, frage danach. Rate nicht.
+1. **Akte bestimmen.** Nimm das Aktenzeichen aus dem Aufruf (`/aktenwissen <Aktenzeichen>`) oder aus dem Gespräch. Wenn es fehlt oder nicht eindeutig ist, frage danach. Rate nicht.
 2. **Kürzel bestimmen.** Wenn du das Kürzel des Nutzers nicht kennst, frage einmal danach.
 3. **Ordnerfreigabe prüfen.** Prüfe, ob du einen Ordner lesen kannst, dessen Name `Claude Memory (Pilot)` enthält. Suche unter `~/Library/CloudStorage/` und in den Ordnern, die für diese Sitzung freigegeben sind.
-   - Kein Zugriff: Sage dem Nutzer, dass Claude den Ordner nicht sehen kann. Gib ihm diese Schritte: In Claude auf „+“ klicken, „Ordner hinzufügen“ wählen, im Finder unter OneDrive den Ordner „Claude Memory (Pilot)“ wählen. Dann `/apmem` neu starten. Wenn das nicht geht: IT-Ticket. Stoppe.
+   - Kein Zugriff: Sage dem Nutzer, dass Claude den Ordner nicht sehen kann. Gib ihm diese Schritte: In Claude auf „+“ klicken, „Ordner hinzufügen“ wählen, im Finder unter OneDrive den Ordner „Claude Memory (Pilot)“ wählen. Dann `/aktenwissen` neu starten. Wenn das nicht geht: IT-Ticket. Stoppe.
 4. **Memory-Ordner prüfen.** Wenn OneDrive gar keinen Ordner `Claude Memory (Pilot)` enthält, ist er nicht verknüpft. Gib dem Nutzer diesen Link: https://lindenpartnerseu.sharepoint.com/sites/lindenpartners.eu/Freigegebene%20Dokumente/Claude%20Memory%20(Pilot)
-   Sage: „Öffne den Link und klicke auf ‚Verknüpfung zu „Meine Dateien“ hinzufügen‘ oder ‚Synchronisieren‘. Danach `/apmem` neu starten.“ Stoppe.
+   Sage: „Öffne den Link und klicke auf ‚Verknüpfung zu „Meine Dateien“ hinzufügen‘ oder ‚Synchronisieren‘. Danach `/aktenwissen` neu starten.“ Stoppe.
 5. **Akte suchen.** Suche im Memory-Ordner einen Ordner, dessen Name mit dem Aktenzeichen beginnt.
    - Mehr als ein Treffer: Nenne die Treffer und frage, welcher richtig ist.
    - Kein Treffer: weiter mit „Neue Akte anlegen“.
