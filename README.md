@@ -1,4 +1,4 @@
-# Claude-Skills (Linden Partners)
+# Claude-Skills
 
 Plugin-Marketplace für Claude Desktop 3P. Zwei Plugins, getrennt ausrollbar:
 
