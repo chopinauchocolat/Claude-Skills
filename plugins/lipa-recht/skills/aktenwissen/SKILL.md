@@ -19,8 +19,10 @@ OneDrive (lokal unter ~/Library/CloudStorage/)
 └── … Claude Memory (Pilot)/              ← SharePoint-Ordner, per OneDrive verknüpft
     └── <Aktenzeichen> <Kurzbezeichnung>/  ← ein Ordner pro Akte
         ├── CLAUDE.md                      ← Zusammenfassung mit Marker
+        ├── archiv/
+        │   └── CLAUDE_JJJJ-MM-TT_HHMM.md  ← frühere Zusammenfassungen
         └── log/
-            └── JJJJ-MM-TT_<kürzel>.md     ← Gedächtnisdatei: eine pro Nutzer und Tag
+            └── JJJJ-MM-TT_<nachname>.md   ← Gedächtnisdatei: eine pro Nutzer und Tag
 ```
 
 - Der Ordnername einer Akte beginnt immer mit dem Aktenzeichen aus Actaport.
@@ -30,7 +32,7 @@ OneDrive (lokal unter ~/Library/CloudStorage/)
 ---
 akte: <Aktenzeichen>
 zusammengefasst_bis: <Dateiname der neuesten eingearbeiteten Gedächtnisdatei>
-aktualisiert: <JJJJ-MM-TT HH:MM>, <kürzel>
+aktualisiert: <JJJJ-MM-TT HH:MM>, <nachname>
 ---
 ```
 
@@ -39,7 +41,7 @@ aktualisiert: <JJJJ-MM-TT HH:MM>, <kürzel>
 Mache die Prüfungen nacheinander. Wenn eine Prüfung fehlschlägt, stoppe und tue nur, was dort steht.
 
 1. **Akte bestimmen.** Nimm das Aktenzeichen aus dem Aufruf (`/aktenwissen <Aktenzeichen>`) oder aus dem Gespräch. Wenn es fehlt oder nicht eindeutig ist, frage danach. Rate nicht.
-2. **Kürzel bestimmen.** Wenn du das Kürzel des Nutzers nicht kennst, frage einmal danach.
+2. **Nachname bestimmen.** Nimm den Nachnamen des angemeldeten Nutzers, wenn er in der Sitzung sicher bekannt ist. Sonst frage einmal danach. Schreibe ihn im Dateinamen klein, ohne Leerzeichen, Umlaute als ae, oe, ue, ß als ss. Beispiel: „Müller“ wird `mueller`. Wenn im Ordner `log/` schon Dateien einer anderen Person mit demselben Nachnamen liegen, hänge den ersten Buchstaben des Vornamens an, zum Beispiel `mueller-a`.
 3. **Ordnerfreigabe prüfen.** Prüfe, ob du einen Ordner lesen kannst, dessen Name `Claude Memory (Pilot)` enthält. Suche unter `~/Library/CloudStorage/` und in den Ordnern, die für diese Sitzung freigegeben sind.
    - Kein Zugriff: Sage dem Nutzer, dass Claude den Ordner nicht sehen kann. Gib ihm diese Schritte: In Claude auf „+“ klicken, „Ordner hinzufügen“ wählen, im Finder unter OneDrive den Ordner „Claude Memory (Pilot)“ wählen. Dann `/aktenwissen` neu starten. Wenn das nicht geht: IT-Ticket. Stoppe.
 4. **Memory-Ordner prüfen.** Wenn OneDrive gar keinen Ordner `Claude Memory (Pilot)` enthält, ist er nicht verknüpft. Gib dem Nutzer diesen Link: https://lindenpartnerseu.sharepoint.com/sites/lindenpartners.eu/Freigegebene%20Dokumente/Claude%20Memory%20(Pilot)
@@ -74,10 +76,11 @@ Nutze aus dem Gedächtnis nur, was für die aktuelle Aufgabe wichtig ist. Fasse 
 ## Zusammenfassung aktualisieren
 
 1. Lies `CLAUDE.md` und alle neuen Gedächtnisdateien.
-2. Arbeite die neuen Inhalte ein. Ersetze überholte Angaben, zum Beispiel erledigte Fristen und beantwortete Fragen. Behalte Entscheidungen mit Datum.
-3. Den Abschnitt „Mandat“ (Parteien, Gegenseite, Ziel, Zuständigkeiten) änderst du nicht von dir aus. Wenn eine neue Gedächtnisdatei dort etwas ändern würde, zeige die Änderung und frage. Ändere erst nach einem Ja.
-4. Setze `zusammengefasst_bis` auf den Namen der neuesten eingearbeiteten Datei. Setze `aktualisiert`.
-5. Ändere und lösche keine Gedächtnisdatei in `log/`.
+2. **Erst archivieren.** Kopiere die aktuelle `CLAUDE.md` unverändert nach `archiv/CLAUDE_JJJJ-MM-TT_HHMM.md` (Zeitpunkt jetzt). Lege `archiv/` an, wenn es fehlt. Prüfe, dass die Kopie existiert. Wenn das Archivieren fehlschlägt, ändere `CLAUDE.md` nicht und sage das.
+3. Arbeite die neuen Inhalte ein. Ersetze überholte Angaben, zum Beispiel erledigte Fristen und beantwortete Fragen. Behalte Entscheidungen mit Datum.
+4. Den Abschnitt „Mandat“ (Parteien, Gegenseite, Ziel, Zuständigkeiten) änderst du nicht von dir aus. Wenn eine neue Gedächtnisdatei dort etwas ändern würde, zeige die Änderung und frage. Ändere erst nach einem Ja.
+5. Setze `zusammengefasst_bis` auf den Namen der neuesten eingearbeiteten Datei. Setze `aktualisiert`.
+6. Ändere und lösche keine Gedächtnisdatei in `log/` und keine Datei in `archiv/`.
 
 Gliederung von `CLAUDE.md` unter dem Kopf:
 
@@ -94,18 +97,28 @@ Höchstens 10 Sätze.
 - JJJJ-MM-TT: <Frist> (Quelle)
 
 ## Entscheidungen
-- JJJJ-MM-TT: <Entscheidung> (<kürzel>)
+- JJJJ-MM-TT: <Entscheidung> (<nachname>)
 
 ## Offene Fragen
 - <Frage>
 ```
+
+## Alten Stand zurückholen
+
+Wenn der Nutzer einen früheren Stand sehen will („wie war der Stand am …“):
+
+1. Liste die Dateien in `archiv/` mit Datum.
+2. Lies die passende Datei und beantworte die Frage daraus. Sage dazu, von wann der Stand ist.
+3. Nur wenn der Nutzer ausdrücklich will, dass ein alter Stand wieder gilt: Archiviere zuerst die aktuelle `CLAUDE.md` wie oben. Kopiere dann den alten Stand nach `CLAUDE.md`. Der Marker kommt aus der alten Datei. Neuere Gedächtnisdateien gelten danach wieder als neu.
+
+Die Gedächtnisdateien in `log/` bleiben immer erhalten. Aus ihnen kann jede Zusammenfassung neu entstehen.
 
 ## Während der Arbeit: laufend festhalten
 
 Eine Sitzung hat kein festes Ende. Halte darum das Gedächtnis **laufend** aktuell, nicht erst am Schluss.
 
 - Wenn der Nutzer sagt „halte das fest“ oder „für die Akte notieren“, schreibe sofort.
-- Sobald ein wichtiger neuer Stand entsteht, ergänze die eigene Gedächtnisdatei `log/JJJJ-MM-TT_<kürzel>.md` von heute. Frage nicht vorher. Wenn die Datei nicht existiert, lege sie an.
+- Sobald ein wichtiger neuer Stand entsteht, ergänze die eigene Gedächtnisdatei `log/JJJJ-MM-TT_<nachname>.md` von heute. Frage nicht vorher. Wenn die Datei nicht existiert, lege sie an.
 - Wichtig ist: eine Entscheidung, eine Frist oder ein Termin, eine Weisung oder ein Wunsch des Mandanten, ein neuer Sachstand, eine offene Frage, ein Ergebnis einer Prüfung mit Verweis auf das Dokument.
 - Sage danach in einer kurzen Zeile, was du festgehalten hast. Der Nutzer kann dann widersprechen. Bei Widerspruch: korrigiere oder entferne den Eintrag in der eigenen Datei.
 - Schreibe nur in die **eigene** Datei von heute. Ändere nie die Datei einer anderen Person. Ändere `CLAUDE.md` nur im Schritt „Zusammenfassung aktualisieren“.
@@ -123,7 +136,7 @@ Was nicht hineingehört: ganze Dokumente oder lange Auszüge (verweise auf Ablag
 
 ## Verbotene Orte
 
-Schreibe nur in den Ordner der aktuellen Akte im Memory-Ordner. Schreibe **nie** in einen Kanalordner, in einen Mandatsordner, auf den der Mandant Zugriff hat, oder in den Ordner einer anderen Akte. Wenn du den richtigen Ordner nicht findest, schreibe nichts und sage das.
+Schreibe nur in den Ordner der aktuellen Akte im Memory-Ordner. Schreibe nur in `CLAUDE.md`, `archiv/` und die eigene Datei in `log/`. Schreibe **nie** in einen Kanalordner, in einen Mandatsordner, auf den der Mandant Zugriff hat, oder in den Ordner einer anderen Akte. Wenn du den richtigen Ordner nicht findest, schreibe nichts und sage das.
 
 ## Verschwiegenheit
 
