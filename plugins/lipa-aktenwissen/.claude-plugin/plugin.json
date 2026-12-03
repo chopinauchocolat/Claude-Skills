@@ -1,0 +1,8 @@
+{
+  "name": "lipa-aktenwissen",
+  "version": "1.0.0",
+  "description": "Gemeinsames Teamgedächtnis pro Akte (Pilot): Stand einer Akte laden, laufend festhalten, Zusammenfassung mit Archiv. Befehl /aktenwissen.",
+  "author": { "name": "Linden Partners IT" },
+  "license": "MIT",
+  "installationPreference": "auto_install"
+}

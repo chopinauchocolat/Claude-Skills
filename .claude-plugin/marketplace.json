@@ -1,11 +1,13 @@
 {
   "name": "lindenpartners",
-  "owner": { "name": "Linden Partners IT" },
+  "owner": {
+    "name": "Linden Partners IT"
+  },
   "plugins": [
     {
-      "name": "lipa-recht",
-      "source": "./plugins/lipa-recht",
-      "description": "Juristische Arbeits-Skills: Korrekturlesen, Vergleich, Eckdaten, Issues List, Subsumtion, Prüfung aus Sicht von Gericht und Gegenseite, DSGVO."
+      "name": "lipa-aktenwissen",
+      "source": "./plugins/lipa-aktenwissen",
+      "description": "Gemeinsames Teamgedächtnis pro Akte (Pilot). Befehl /aktenwissen."
     }
   ]
 }

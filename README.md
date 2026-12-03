@@ -1,20 +1,26 @@
 # Claude-Skills (Linden Partners)
 
-Plugin-Marketplace für Claude Desktop 3P. Enthält das Plugin `lipa-recht` mit 14 Skills:
-13 juristische Skills, angepasst aus [mike-workflows](https://github.com/open-legal-products/mike-workflows) (MIT), und den Skill `aktenwissen` (Gedächtnis pro Akte, Pilot).
+Plugin-Marketplace für Claude Desktop 3P. Zwei Plugins, getrennt ausrollbar:
 
-Details zu den Skills und zur Prüfung: [plugins/lipa-recht/README.md](plugins/lipa-recht/README.md).
+| Plugin | Inhalt | Im Marketplace |
+|---|---|---|
+| `lipa-aktenwissen` | Skill `aktenwissen`: gemeinsames Teamgedächtnis pro Akte (Pilot) | ja |
+| `lipa-recht` | 13 juristische Skills, angepasst aus [mike-workflows](https://github.com/open-legal-products/mike-workflows) (MIT) | nein, folgt später |
 
-> **Status:** Technisch geprüft. Fachliche Prüfung durch eine Anwältin oder einen Anwalt steht aus. Stellen mit `[PRÜFEN]` beachten.
+Details: [plugins/lipa-aktenwissen/README.md](plugins/lipa-aktenwissen/README.md), [plugins/lipa-recht/README.md](plugins/lipa-recht/README.md).
+
+> **Status lipa-recht:** Technisch geprüft. Fachliche Prüfung durch eine Anwältin oder einen Anwalt steht aus. Stellen mit `[PRÜFEN]` beachten.
 
 ## Aufbau
 
 ```
 .claude-plugin/marketplace.json   Katalog (Name: lindenpartners)
-plugins/lipa-recht/               Plugin
+plugins/<plugin>/                 ein Ordner pro Plugin
   .claude-plugin/plugin.json
   version.json
   skills/<name>/SKILL.md
+
+Nur Plugins, die in marketplace.json stehen, kommen auf die Macs.
 ```
 
 ## Einbinden über das Konfigurationsprofil
@@ -41,10 +47,20 @@ Den SHA des aktuellen Stands zeigt `git rev-parse HEAD` oder GitHub in der Commi
 - **Egress-Allowlist:** `github.com` erlauben.
 - Die Plugins erscheinen unter **Customize → Plugins → Discover → Organization**.
 
+## lipa-recht später freischalten
+
+In `.claude-plugin/marketplace.json` unter `plugins` den Eintrag ergänzen:
+
+```json
+{ "name": "lipa-recht", "source": "./plugins/lipa-recht", "description": "Juristische Arbeits-Skills: Korrekturlesen, Vergleich, Eckdaten, Issues List, Subsumtion, Prüfung aus Sicht von Gericht und Gegenseite, DSGVO." }
+```
+
+Dann wie unter „Update ausrollen“ weiter.
+
 ## Update ausrollen
 
 1. Änderung committen und pushen.
-2. `version` in `plugins/lipa-recht/version.json` und `.claude-plugin/plugin.json` erhöhen.
+2. `version` im geänderten Plugin erhöhen: `plugins/<plugin>/version.json` und `plugins/<plugin>/.claude-plugin/plugin.json`.
 3. Neuen Commit-SHA im Profil bei `ref` eintragen und das Profil über Intune verteilen.
 4. Die Macs übernehmen den Stand beim nächsten App-Start.
 
@@ -52,7 +68,7 @@ Ohne Schritt 3 bleibt jeder Mac auf dem alten SHA. Das ist gewollt: Nur geprüft
 
 ## Lizenz
 
-MIT, siehe `LICENSE` und `plugins/lipa-recht/NOTICE`.
+MIT, siehe `LICENSE`, `plugins/lipa-aktenwissen/LICENSE` und `plugins/lipa-recht/NOTICE`.
 
 ## Quellen
 
