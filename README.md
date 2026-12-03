@@ -1,7 +1,7 @@
 # Claude-Skills (Linden Partners)
 
 Plugin-Marketplace für Claude Desktop 3P. Enthält das Plugin `lipa-recht` mit 14 Skills:
-13 juristische Skills, angepasst aus [mike-workflows](https://github.com/open-legal-products/mike-workflows) (MIT), und den Skill `mandatskontext`.
+13 juristische Skills, angepasst aus [mike-workflows](https://github.com/open-legal-products/mike-workflows) (MIT), und den Skill `aktenwissen` (Gedächtnis pro Akte, Pilot).
 
 Details zu den Skills und zur Prüfung: [plugins/lipa-recht/README.md](plugins/lipa-recht/README.md).
 

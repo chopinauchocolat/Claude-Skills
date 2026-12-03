@@ -1,6 +1,6 @@
 {
   "name": "lipa-recht",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Juristische Arbeits-Skills für Linden Partners: Korrekturlesen, Vergleich, Eckdaten, Issues List, Subsumtion, Prüfung aus Sicht von Gericht und Gegenseite, DSGVO. Angepasst aus den MIT-lizenzierten Mike-Workflows.",
   "author": { "name": "Linden Partners IT" },
   "license": "MIT",
