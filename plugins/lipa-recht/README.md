@@ -1,6 +1,6 @@
 # lipa-recht – Org-Plugin für Claude Desktop 3P
 
-14 Skills (13 juristische plus mandatskontext), angepasst aus den MIT-lizenzierten Mike-Workflows
+14 Skills (13 juristische plus apmem), angepasst aus den MIT-lizenzierten Mike-Workflows
 (`open-legal-products/mike-workflows`, Stand 26.11.2026).
 
 ## Status
@@ -25,6 +25,7 @@
 | dsgvo-betroffenenanfrage | gdpr-data-subject-requests | Art. 12, 15–22 DSGVO | §§ 29 Abs. 1, 34 BDSG |
 | dsgvo-dsfa | gdpr-dpia | DSFA nach Art. 35 DSGVO | DSFA-Muss-Liste der deutschen Aufsicht |
 | dsgvo-verarbeitungsverzeichnis | gdpr-records-of-processing | VVT nach Art. 30 DSGVO | – |
+| apmem | – (eigener Skill, Pilot) | Gedächtnis pro Akte im Ordner „Claude Memory (Pilot)“ | ersetzt `mandatskontext` (Version 1.2.0) |
 
 Jeder Skill hat den Abschnitt „Einsatz bei Linden Partners“: Antwort auf Deutsch, deutsches Recht als Standard, `[PRÜFEN]` statt `[VERIFY]`, keine Mandatsdaten in die Websuche, Freigabe durch Anwältin oder Anwalt. Der übrige Workflow ist englisch und unverändert.
 
