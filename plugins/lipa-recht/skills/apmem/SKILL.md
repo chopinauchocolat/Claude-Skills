@@ -1,6 +1,6 @@
 ---
 name: apmem
-description: "Gedächtnis pro Akte (Pilot): Stand einer Akte aus dem Ordner „Claude Memory (Pilot)“ laden, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen bei: /apmem, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren."
+description: "Gedächtnis pro Akte (Pilot): Stand einer Akte aus dem Ordner „Claude Memory (Pilot)“ laden, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen, sobald eine Akte, ein Aktenzeichen, ein Mandant oder ein Mandat genannt wird und Kontext hilft, und bei: /apmem, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren."
 license: "MIT"
 metadata:
   lipa-version: "1.0.0"
@@ -75,8 +75,9 @@ Nutze aus dem Gedächtnis nur, was für die aktuelle Aufgabe wichtig ist. Fasse 
 
 1. Lies `CLAUDE.md` und alle neuen Gedächtnisdateien.
 2. Arbeite die neuen Inhalte ein. Ersetze überholte Angaben, zum Beispiel erledigte Fristen und beantwortete Fragen. Behalte Entscheidungen mit Datum.
-3. Setze `zusammengefasst_bis` auf den Namen der neuesten eingearbeiteten Datei. Setze `aktualisiert`.
-4. Ändere und lösche keine Gedächtnisdatei in `log/`.
+3. Den Abschnitt „Mandat“ (Parteien, Gegenseite, Ziel, Zuständigkeiten) änderst du nicht von dir aus. Wenn eine neue Gedächtnisdatei dort etwas ändern würde, zeige die Änderung und frage. Ändere erst nach einem Ja.
+4. Setze `zusammengefasst_bis` auf den Namen der neuesten eingearbeiteten Datei. Setze `aktualisiert`.
+5. Ändere und lösche keine Gedächtnisdatei in `log/`.
 
 Gliederung von `CLAUDE.md` unter dem Kopf:
 
@@ -103,6 +104,7 @@ Höchstens 10 Sätze.
 
 Eine Sitzung hat kein festes Ende. Halte darum das Gedächtnis **laufend** aktuell, nicht erst am Schluss.
 
+- Wenn der Nutzer sagt „halte das fest“ oder „für die Akte notieren“, schreibe sofort.
 - Sobald ein wichtiger neuer Stand entsteht, ergänze die eigene Gedächtnisdatei `log/JJJJ-MM-TT_<kürzel>.md` von heute. Frage nicht vorher. Wenn die Datei nicht existiert, lege sie an.
 - Wichtig ist: eine Entscheidung, eine Frist oder ein Termin, eine Weisung oder ein Wunsch des Mandanten, ein neuer Sachstand, eine offene Frage, ein Ergebnis einer Prüfung mit Verweis auf das Dokument.
 - Sage danach in einer kurzen Zeile, was du festgehalten hast. Der Nutzer kann dann widersprechen. Bei Widerspruch: korrigiere oder entferne den Eintrag in der eigenen Datei.
