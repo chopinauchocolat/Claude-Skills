@@ -1,9 +1,9 @@
 ---
 name: aktenwissen
-description: "Gedächtnis pro Akte (Pilot): Stand einer Akte aus dem Ordner „Claude Memory (Pilot)“ laden, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen, sobald eine Akte, ein Aktenzeichen, ein Mandant oder ein Mandat genannt wird und Kontext hilft, und bei: /aktenwissen, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren."
+description: "Gedächtnis pro Akte (Pilot): Stand einer Akte aus dem Ordner „Claude Memory (Pilot)“ laden, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen, sobald eine Akte, ein Aktenzeichen, ein Mandant oder ein Mandat genannt wird und Kontext hilft, und bei: /aktenwissen, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren, Gedächtnis speichern, in die Akte nachtragen."
 license: "MIT"
 metadata:
-  lipa-version: "1.1.0"
+  lipa-version: "1.2.0"
   status: "Pilot"
 ---
 # Gedächtnis pro Akte (/aktenwissen)
@@ -76,6 +76,21 @@ Hinweis an den Nutzer, nur wenn Dateien fehlen oder alt wirken: OneDrive muss la
    - Nein: Lies die neuen Dateien zusätzlich zu `CLAUDE.md`. Die Arbeit beginnt.
 
 Nutze aus dem Gedächtnis nur, was für die aktuelle Aufgabe wichtig ist. Fasse es nicht ungefragt zusammen. Wenn das Gedächtnis dem widerspricht, was der Nutzer sagt, nenne den Widerspruch und frage.
+
+## Später Aufruf: nachtragen
+
+Der Skill kann auch spät in einer Sitzung starten, zum Beispiel nach einem langen Gespräch („jetzt das Gedächtnis speichern“). Dann enthält das Gespräch vor dem Aufruf schon Inhalte zur Akte. Diese Inhalte dürfen nicht verloren gehen.
+
+1. Mache zuerst die Prüfungen unter „Start“ und lade das Gedächtnis.
+2. Prüfe das Gespräch vor dem Aufruf auf wichtige Inhalte zu dieser Akte (siehe „Während der Arbeit“: Entscheidung, Frist, Termin, Weisung des Mandanten, Sachstand, offene Frage, Ergebnis).
+3. Vergleiche mit `CLAUDE.md` und den Gedächtnisdateien. Trage nur ein, was dort noch fehlt.
+4. Schreibe die fehlenden Punkte ohne Rückfrage in die eigene Gedächtnisdatei von heute. Format wie unter „Während der Arbeit“, mit diesen Zusätzen:
+   - Setze in die Überschrift `nachgetragen`: `## HH:MM <typ> (nachgetragen)`. HH:MM ist der Zeitpunkt des Eintrags.
+   - Wenn das Datum des Ereignisses bekannt ist und nicht heute ist, nenne es im Text: „Am JJJJ-MM-TT: …“.
+5. Wenn das Gespräch schon gekürzt oder zusammengefasst ist und Einzelheiten fehlen: Trage nur ein, was sicher ist. Markiere Unsicheres mit [PRÜFEN]. Sage dem Nutzer in einem Satz, dass frühe Teile des Gesprächs nicht mehr vollständig vorliegen.
+6. Sage danach in einer kurzen Liste, was du nachgetragen hast. Der Nutzer kann widersprechen.
+
+Danach gilt „Während der Arbeit: laufend festhalten“.
 
 ## Zusammenfassung aktualisieren
 

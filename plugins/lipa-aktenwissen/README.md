@@ -27,3 +27,4 @@ Pilot. Eigener Skill von Linden Partners, kein Upstream.
 | Version | Änderung |
 |---|---|
 | 1.0.0 | Erste Fassung. Ersetzt den Skill `mandatskontext` aus `lipa-recht`. |
+| 1.2.0 | Neuer Abschnitt „Später Aufruf: nachtragen“: Bei spätem Aufruf trägt Claude wichtige Inhalte aus dem bisherigen Gespräch in die eigene Gedächtnisdatei nach. |
