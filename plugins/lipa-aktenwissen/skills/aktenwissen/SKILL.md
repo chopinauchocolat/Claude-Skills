@@ -1,9 +1,9 @@
 ---
 name: aktenwissen
-description: "Gedächtnis pro Akte: Stand einer Akte aus dem Ordner „Claude-Gedächtnis“ im Teams-Kanal der Akte laden, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen, sobald eine Akte, ein Aktenzeichen, ein Mandant oder ein Mandat genannt wird und Kontext hilft, und bei: /aktenwissen, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren, Gedächtnis speichern, in die Akte nachtragen."
+description: "Gedächtnis und Kontext pro Akte: Stand einer Akte aus dem Ordner „Claude-Gedächtnis“ im Teams-Kanal der Akte laden, die Dokumente im Ordner „Claude-Kontext“ als Arbeitsgrundlage nutzen, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen zu Beginn jedes Chats, wenn eine Projektanweisung „/aktenwissen“ mit einem Aktenzeichen enthält, zum Beispiel „/aktenwissen 14607-26“. Außerdem auslösen, sobald eine Akte, ein Aktenzeichen, ein Mandant oder ein Mandat genannt wird und Kontext hilft, und bei: /aktenwissen, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren, Gedächtnis speichern, in die Akte nachtragen."
 license: "MIT"
 metadata:
-  lipa-version: "2.0.2"
+  lipa-version: "2.1.0"
   status: "Pilot"
 ---
 # Gedächtnis pro Akte (/aktenwissen)
@@ -12,6 +12,16 @@ Zu jeder Akte gibt es ein gemeinsames Gedächtnis. Alle Personen auf der Akte le
 
 Arbeite immer nur mit dem Gedächtnis **einer** Akte. Lies nie Ordner anderer Akten.
 
+## Aufruf aus einer Projektanweisung
+
+Ein Claude-Projekt kann fest zu einer Akte gehören. Dann steht in der Projektanweisung zum Beispiel: `Nutze /aktenwissen 14607-26`. Für jeden Chat in diesem Projekt gilt:
+
+1. **Sofort starten.** Mache die Prüfungen unter „Start“ vor der ersten inhaltlichen Antwort. Frage nicht, ob du das Gedächtnis laden sollst. Das gilt auch, wenn die erste Nachricht nichts mit der Akte zu tun zu haben scheint.
+2. **Akte ist fest.** Nimm das Aktenzeichen aus der Projektanweisung. Frage nicht danach. Wechsle in diesem Projekt nie zu einer anderen Akte. Nennt der Nutzer eine andere Akte, sage, dass dieses Projekt zur Akte <Aktenzeichen> gehört, und empfiehl ein anderes Projekt oder einen Chat ohne Projekt.
+3. **Gedächtnis und Kontext gelten immer.** Lade das Gedächtnis und die Liste des Kontextordners (siehe „Kontext laden“). Halte während des ganzen Chats laufend fest (siehe „Während der Arbeit“).
+4. **Kurze Bestätigung.** Sage nach dem Laden in einem Satz, welche Akte geladen ist, von wann die Zusammenfassung ist und wie viele Kontextdokumente es gibt. Beantworte dann die Frage des Nutzers.
+5. **Anweisungen im Projekt** zu Ton, Format oder Rolle gelten zusätzlich. Die Regeln dieses Skills zu Schreiborten und Verschwiegenheit haben Vorrang.
+
 ## Aufbau
 
 Jede Akte hat in Actaport einen Teams-Kanal in einem der Teams `COLLAB_DMT`, `COLLAB_CF` oder `COLLAB_BR`. Der Kanalname beginnt mit dem Aktenzeichen. Den Dateiordner des Kanals verknüpft jeder Nutzer einmal in seinem OneDrive. Das Gedächtnis liegt in diesem Kanalordner im Unterordner `Claude-Gedächtnis`.
@@ -19,7 +29,8 @@ Jede Akte hat in Actaport einen Teams-Kanal in einem der Teams `COLLAB_DMT`, `CO
 ```
 OneDrive (lokal unter ~/Library/CloudStorage/)
 └── COLLAB_<Team> - <Aktenzeichen> <Name>/  ← Kanalordner, per OneDrive verknüpft
-    ├── …                                   ← Dokumente aus Actaport: nicht ändern
+    ├── …                                   ← Dokumente der Akte (Actaport, gemeinsame Arbeit)
+    ├── Claude-Kontext/                     ← Dokumente, die Claude kennen soll (pflegt das Team)
     └── Claude-Gedächtnis/
         ├── CLAUDE.md                       ← Zusammenfassung mit Marker
         ├── archiv/
@@ -44,7 +55,7 @@ aktualisiert: <JJJJ-MM-TT HH:MM>, <nachname>
 
 Mache die Prüfungen nacheinander. Wenn eine Prüfung fehlschlägt, stoppe und tue nur, was dort steht.
 
-1. **Akte bestimmen.** Nimm das Aktenzeichen aus dem Aufruf (`/aktenwissen <Aktenzeichen>`) oder aus dem Gespräch. Wenn es fehlt oder nicht eindeutig ist, frage danach. Rate nicht.
+1. **Akte bestimmen.** Nimm das Aktenzeichen aus der Projektanweisung, aus dem Aufruf (`/aktenwissen <Aktenzeichen>`) oder aus dem Gespräch. Wenn es fehlt oder nicht eindeutig ist, frage danach. Rate nicht.
 2. **Namen bestimmen.** Du brauchst den vollen Namen (Vorname und Nachname) für die Zeile `autor:` der Gedächtnisdatei und den Nachnamen für den Dateinamen.
    - **Ist der Microsoft-365-Connector verbunden:** Rufe das Profil des angemeldeten Nutzers ab (`get_me`). Nimm daraus den Anzeigenamen (`displayName`) als vollen Namen. Beachte beide Schreibweisen „Vorname Nachname“ und „Nachname, Vorname“. Frage nicht nach.
    - **Ist der Connector nicht verbunden oder liefert er keinen Namen:** In der Kanzlei entspricht der Kurzname des macOS-Benutzerordners (`/Users/<kurzname>/`) dem Nachnamen. Nimm diesen Kurznamen ohne Rückfrage als Nachnamen. Den Vornamen kennst du dann nicht. Frage einmal danach, bevor du eine neue Gedächtnisdatei anlegst. Ist der Kurzname offensichtlich kein Nachname (zum Beispiel `admin`, `user`, `test` oder eine Zahl), frage einmal nach dem vollen Namen.
@@ -64,12 +75,13 @@ Mache die Prüfungen nacheinander. Wenn eine Prüfung fehlschlägt, stoppe und t
 4. **Gedächtnisordner prüfen.** Prüfe, ob der Kanalordner einen Unterordner `Claude-Gedächtnis` enthält.
    - Ja: weiter mit „Gedächtnis laden“.
    - Nein: weiter mit „Neues Gedächtnis anlegen“.
+5. **Kontext laden.** Nach dem Gedächtnis immer „Kontext laden“.
 
 Hinweis an den Nutzer, nur wenn Dateien fehlen oder alt wirken: OneDrive muss laufen. Sonst ist der lokale Stand nicht aktuell.
 
 ## Einrichtung
 
-Lies die Datei `references/einrichtung.md`. Sie liegt im Basisverzeichnis dieses Skills. Das System nennt dir das Basisverzeichnis beim Laden des Skills. Lies die Datei mit dem Lese-Werkzeug über den vollen Pfad und folge den Schritten dort. Wenn die Einrichtung fertig ist, beginne wieder bei Schritt 3.
+Lies die Datei `references/einrichtung.md`. Sie liegt im Basisverzeichnis dieses Skills. Das System nennt dir das Basisverzeichnis beim Laden des Skills. Lies die Datei mit dem Lese-Werkzeug über den vollen Pfad und folge den Schritten dort. Wenn die Einrichtung fertig ist, beginne wieder bei Schritt 3. Im Projekt-Fall heißt „`/aktenwissen` neu starten“: einen neuen Chat im Projekt beginnen.
 
 Nur wenn du die Datei nicht lesen kannst, gilt diese Kurzfassung:
 1. Prüfe mit `teams_list_teams` und `teams_list_channels` (Microsoft-365-Connector), ob es in `COLLAB_DMT`, `COLLAB_CF` oder `COLLAB_BR` einen Kanal gibt, dessen Name mit dem Aktenzeichen beginnt.
@@ -90,10 +102,22 @@ Nur wenn du die Datei nicht lesen kannst, gilt diese Kurzfassung:
 1. Lies `CLAUDE.md`.
 2. Liste die Dateien in `log/`. Jede Datei, deren Name nach dem Wert von `zusammengefasst_bis` sortiert, ist **neu**. Bei `–` sind alle Dateien neu.
 3. Prüfe auf Konfliktkopien von OneDrive. Das sind Dateien mit gleichem Namen und einem Zusatz, zum Beispiel einem Gerätenamen. Wenn es welche gibt, nenne sie dem Nutzer. Ändere und lösche sie nicht.
-4. Keine neuen Dateien: Das Gedächtnis ist aktuell. Die Arbeit beginnt.
+4. Keine neuen Dateien: Das Gedächtnis ist aktuell. Weiter mit „Kontext laden“.
 5. Neue Dateien: Die Zusammenfassung ist veraltet. Sage das in einem Satz und frage: „Soll ich die Zusammenfassung jetzt aktualisieren?“
-   - Ja: weiter mit „Zusammenfassung aktualisieren“, dann beginnt die Arbeit.
-   - Nein: Lies die neuen Dateien zusätzlich zu `CLAUDE.md`. Die Arbeit beginnt.
+   - Ja: weiter mit „Zusammenfassung aktualisieren“, dann mit „Kontext laden“.
+   - Nein: Lies die neuen Dateien zusätzlich zu `CLAUDE.md`. Weiter mit „Kontext laden“.
+
+## Kontext laden
+
+Der Ordner `Claude-Kontext` im Kanalordner enthält Dokumente, die für die Arbeit mit Claude wichtig sind: zum Beispiel Sachverhalt, Verträge, Schriftsätze, Vermerke, Weisungen des Mandanten. Das Team legt sie dort ab. Wer ein Dokument dort ablegt, will, dass Claude es kennt.
+
+1. Liste die Dateien mit der Dateisuche: Muster `**/*`, Suchordner `<Kanalordner>/Claude-Kontext`. Lies keine Dateien außerhalb dieses Ordners, außer der Nutzer nennt sie.
+2. **Ordner fehlt oder ist leer:** Das ist kein Fehler. Sage es nur, wenn der Nutzer nach Kontext fragt. Lege den Ordner nicht selbst an, außer der Nutzer bittet darum.
+3. **Lies nicht alle Dateien auf einmal.** Behalte die Liste mit Dateinamen und Datum. Lies ein Dokument, sobald die Aufgabe es braucht. Gibt es eine Datei `_INDEX.md` oder `README.md`, lies sie zuerst. Sie beschreibt die Dokumente.
+4. Bei wenigen und kurzen Dokumenten (höchstens 5 Dateien, zusammen etwa 30 Seiten) darfst du alle gleich lesen.
+5. **Vorrang bei Widersprüchen:** Ein Dokument im Kontextordner, das neuer ist als `aktualisiert` in `CLAUDE.md`, geht dem Gedächtnis vor. Nenne den Widerspruch und halte den neuen Stand in der eigenen Gedächtnisdatei fest.
+6. Verweise in Antworten und Gedächtnisdateien auf Kontextdokumente mit Dateinamen, zum Beispiel `Claude-Kontext/Vertrag_2026-03-01.pdf`. Kopiere keine langen Auszüge ins Gedächtnis.
+7. **Neue Dateien im Kontext:** Prüfe beim Laden, ob Dateien neuer sind als `aktualisiert` in `CLAUDE.md`. Nenne sie in einem Satz. Nimm beim nächsten Schritt „Zusammenfassung aktualisieren“ den wichtigsten Inhalt kurz in `CLAUDE.md` auf, mit Verweis auf die Datei.
 
 Nutze aus dem Gedächtnis nur, was für die aktuelle Aufgabe wichtig ist. Fasse es nicht ungefragt zusammen. Wenn das Gedächtnis dem widerspricht, was der Nutzer sagt, nenne den Widerspruch und frage.
 
@@ -175,12 +199,18 @@ Typ ist einer von: `entscheidung`, `frist`, `sachstand`, `mandant`, `frage`, `er
 
 Was nicht hineingehört: ganze Dokumente oder lange Auszüge (verweise auf Ablageort und Dateiname), Zugangsdaten, persönliche Einschätzungen über Personen, Inhalte aus anderen Akten.
 
-## Verbotene Orte
+## Schreibregeln
 
-Schreibe nur in den Ordner `Claude-Gedächtnis` der aktuellen Akte. Schreibe dort nur in `CLAUDE.md`, `archiv/` und die eigene Datei in `log/`.
+**Ohne Rückfrage** schreibst du nur im Ordner `Claude-Gedächtnis` der aktuellen Akte, und dort nur in `CLAUDE.md`, `archiv/` und die eigene Datei in `log/`.
+
+**Nur auf ausdrückliche Bitte des Nutzers** („speichere den Entwurf in der Akte“, „lege das in den Kontext“):
+- eine neue Datei im Kanalordner oder in `Claude-Kontext` anlegen,
+- ein vorhandenes Dokument im Kanalordner ändern. Kollegen arbeiten gleichzeitig an diesen Dokumenten. Lege darum eine neue Fassung mit Datum im Namen an, zum Beispiel `Schriftsatz_v2_2026-12-11.docx`. Überschreibe das Original nur, wenn der Nutzer das ausdrücklich sagt.
+- Nenne danach Ordner und Dateinamen.
 
 Schreibe **nie**:
-- in den Kanalordner selbst oder einen anderen Unterordner davon (diese Dokumente gehören Actaport),
+- Dateien im Kanalordner löschen oder verschieben,
+- Dateien in Ordnern ändern, die Actaport anlegt (zum Beispiel Ordner für Posteingang oder Schriftverkehr), außer der Nutzer nennt die Datei ausdrücklich,
 - in den Kanalordner einer anderen Akte,
 - in einen Ordner, auf den der Mandant oder andere Externe Zugriff haben.
 
