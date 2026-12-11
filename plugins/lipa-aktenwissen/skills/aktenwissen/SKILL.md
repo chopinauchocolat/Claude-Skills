@@ -1,9 +1,9 @@
 ---
 name: aktenwissen
-description: "Gedächtnis pro Akte (Pilot): Stand einer Akte aus dem Ordner „Claude Memory (Pilot)“ laden, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen, sobald eine Akte, ein Aktenzeichen, ein Mandant oder ein Mandat genannt wird und Kontext hilft, und bei: /aktenwissen, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren, Gedächtnis speichern, in die Akte nachtragen."
+description: "Gedächtnis pro Akte: Stand einer Akte aus dem Ordner „Claude-Gedächtnis“ im Teams-Kanal der Akte laden, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen, sobald eine Akte, ein Aktenzeichen, ein Mandant oder ein Mandat genannt wird und Kontext hilft, und bei: /aktenwissen, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren, Gedächtnis speichern, in die Akte nachtragen."
 license: "MIT"
 metadata:
-  lipa-version: "1.2.0"
+  lipa-version: "2.0.0"
   status: "Pilot"
 ---
 # Gedächtnis pro Akte (/aktenwissen)
@@ -14,18 +14,21 @@ Arbeite immer nur mit dem Gedächtnis **einer** Akte. Lies nie Ordner anderer Ak
 
 ## Aufbau
 
+Jede Akte hat in Actaport einen Teams-Kanal in einem der Teams `COLLAB_DMT`, `COLLAB_CF` oder `COLLAB_BR`. Der Kanalname beginnt mit dem Aktenzeichen. Den Dateiordner des Kanals verknüpft jeder Nutzer einmal in seinem OneDrive. Das Gedächtnis liegt in diesem Kanalordner im Unterordner `Claude-Gedächtnis`.
+
 ```
 OneDrive (lokal unter ~/Library/CloudStorage/)
-└── … Claude Memory (Pilot)/              ← SharePoint-Ordner, per OneDrive verknüpft
-    └── <Aktenzeichen> <Kurzbezeichnung>/  ← ein Ordner pro Akte
-        ├── CLAUDE.md                      ← Zusammenfassung mit Marker
+└── <Aktenzeichen> <Name>/                  ← Kanalordner, per OneDrive verknüpft
+    ├── …                                   ← Dokumente aus Actaport: nicht ändern
+    └── Claude-Gedächtnis/
+        ├── CLAUDE.md                       ← Zusammenfassung mit Marker
         ├── archiv/
-        │   └── CLAUDE_JJJJ-MM-TT_HHMM.md  ← frühere Zusammenfassungen
+        │   └── CLAUDE_JJJJ-MM-TT_HHMM.md   ← frühere Zusammenfassungen
         └── log/
-            └── JJJJ-MM-TT_<nachname>.md   ← Gedächtnisdatei: eine pro Nutzer und Tag
+            └── JJJJ-MM-TT_<nachname>.md    ← Gedächtnisdatei: eine pro Nutzer und Tag
 ```
 
-- Der Ordnername einer Akte beginnt immer mit dem Aktenzeichen aus Actaport.
+- **Aktenzeichen:** Format `NNNNN-JJ`, also laufende Nummer mit 5 Stellen, Bindestrich, Jahr mit 2 Stellen. Beispiel: `00123-26`. Schreibt der Nutzer eine andere Form (zum Beispiel `123/26`), wandle sie in dieses Format um.
 - `CLAUDE.md` beginnt mit diesem Kopf:
 
 ```markdown
@@ -46,24 +49,27 @@ Mache die Prüfungen nacheinander. Wenn eine Prüfung fehlschlägt, stoppe und t
    - **Ist der Connector nicht verbunden oder liefert er keinen Namen:** In der Kanzlei entspricht der Kurzname des macOS-Benutzerordners (`/Users/<kurzname>/`) dem Nachnamen. Nimm diesen Kurznamen ohne Rückfrage als Nachnamen. Den Vornamen kennst du dann nicht. Frage einmal danach, bevor du eine neue Gedächtnisdatei anlegst. Ist der Kurzname offensichtlich kein Nachname (zum Beispiel `admin`, `user`, `test` oder eine Zahl), frage einmal nach dem vollen Namen.
    - **Dateiname:** Schreibe den Nachnamen klein, ohne Leerzeichen, Umlaute als ae, oe, ue, ß als ss. Beispiel: „Müller“ wird `mueller`.
    - **Namensgleichheit prüfen.** Liegt in `log/` schon eine Datei `JJJJ-MM-TT_<nachname>.md`, vergleiche die Zeile `autor:` mit dem vollen Namen des Nutzers. Gehört die Datei einer anderen Person, hänge den ersten Buchstaben des Vornamens an, zum Beispiel `mueller-a`, und nutze diese Form für alle weiteren Dateien dieser Person. Fehlt die Zeile `autor:` und kannst du es nicht klären, frage den Nutzer, ob die Datei von ihm stammt.
-3. **Ordnerfreigabe prüfen.** Prüfe, ob du einen Ordner lesen kannst, dessen Name `Claude Memory (Pilot)` enthält. Suche unter `~/Library/CloudStorage/` und in den Ordnern, die für diese Sitzung freigegeben sind.
-   - Kein Zugriff: Sage dem Nutzer, dass Claude den Ordner nicht sehen kann. Gib ihm diese Schritte: In Claude auf „+“ klicken, „Ordner hinzufügen“ wählen, im Finder unter OneDrive den Ordner „Claude Memory (Pilot)“ wählen. Dann `/aktenwissen` neu starten. Wenn das nicht geht: IT-Ticket. Stoppe.
-4. **Memory-Ordner prüfen.** Wenn OneDrive gar keinen Ordner `Claude Memory (Pilot)` enthält, ist er nicht verknüpft. Gib dem Nutzer diesen Link: https://lindenpartnerseu.sharepoint.com/sites/lindenpartners.eu/Freigegebene%20Dokumente/Claude%20Memory%20(Pilot)
-   Sage: „Öffne den Link und klicke auf ‚Verknüpfung zu „Meine Dateien“ hinzufügen‘ oder ‚Synchronisieren‘. Danach `/aktenwissen` neu starten.“ Stoppe.
-5. **Akte suchen.** Suche im Memory-Ordner einen Ordner, dessen Name mit dem Aktenzeichen beginnt.
-   - Mehr als ein Treffer: Nenne die Treffer und frage, welcher richtig ist.
-   - Kein Treffer: weiter mit „Neue Akte anlegen“.
-   - Ein Treffer: weiter mit „Gedächtnis laden“.
+3. **Kanalordner suchen.** Suche einen Ordner, dessen Name mit dem Aktenzeichen beginnt. Prüfe nur den Anfang des Namens, nicht den ganzen Namen. Suche hier:
+   - in der obersten Ebene jedes Ordners `~/Library/CloudStorage/OneDrive-*/` (hier liegen Verknüpfungen),
+   - in den Ordnern `~/Library/CloudStorage/OneDrive-*/COLLAB_*/` und `~/Library/CloudStorage/*COLLAB_*/` (hier liegt der Ordner, wenn jemand die ganze Bibliothek synchronisiert),
+   - in den Ordnern, die für diese Sitzung freigegeben sind.
+
+   Suche nicht tiefer. Lies dabei keine anderen Kanalordner.
+   - **Ein Treffer:** weiter mit Schritt 4.
+   - **Mehr als ein Treffer:** Nenne die Treffer und frage, welcher richtig ist.
+   - **Kein Treffer, oder du kannst `~/Library/CloudStorage/` nicht lesen:** Lies `references/einrichtung.md` und folge den Schritten dort. Wenn die Einrichtung fertig ist, beginne wieder bei Schritt 3.
+4. **Gedächtnisordner prüfen.** Prüfe, ob der Kanalordner einen Unterordner `Claude-Gedächtnis` enthält.
+   - Ja: weiter mit „Gedächtnis laden“.
+   - Nein: weiter mit „Neues Gedächtnis anlegen“.
 
 Hinweis an den Nutzer, nur wenn Dateien fehlen oder alt wirken: OneDrive muss laufen. Sonst ist der lokale Stand nicht aktuell.
 
-## Neue Akte anlegen
+## Neues Gedächtnis anlegen
 
 1. Frage: „Für die Akte <Aktenzeichen> gibt es noch kein Gedächtnis. Soll ich es anlegen?“ Bei Nein: stoppe.
-2. Frage nach einer Kurzbezeichnung für den Ordnernamen, wenn sie nicht bekannt ist.
-3. Lege `<Aktenzeichen> <Kurzbezeichnung>/` und darin `log/` an.
-4. Erstelle `CLAUDE.md` einmalig. Nutze dafür nur, was in dieser Sitzung vorliegt: Angaben des Nutzers, Dokumente, Daten aus Actaport. Wenn wenig vorliegt, lege die Abschnitte leer an. Erfinde nichts.
-5. Setze `zusammengefasst_bis: –`.
+2. Lege im Kanalordner `Claude-Gedächtnis/` und darin `log/` an.
+3. Erstelle `CLAUDE.md` einmalig. Nutze dafür nur, was in dieser Sitzung vorliegt: Angaben des Nutzers, Dokumente, Daten aus Actaport. Wenn wenig vorliegt, lege die Abschnitte leer an. Erfinde nichts. Nimm als Überschrift den Namen des Kanalordners.
+4. Setze `zusammengefasst_bis: –`.
 
 ## Gedächtnis laden
 
@@ -104,7 +110,7 @@ Danach gilt „Während der Arbeit: laufend festhalten“.
 Gliederung von `CLAUDE.md` unter dem Kopf:
 
 ```markdown
-# <Aktenzeichen> <Kurzbezeichnung>
+# <Name des Kanalordners>
 
 ## Mandat
 Parteien, Gegenseite, Ziel, Zuständigkeiten.
@@ -157,7 +163,14 @@ Was nicht hineingehört: ganze Dokumente oder lange Auszüge (verweise auf Ablag
 
 ## Verbotene Orte
 
-Schreibe nur in den Ordner der aktuellen Akte im Memory-Ordner. Schreibe nur in `CLAUDE.md`, `archiv/` und die eigene Datei in `log/`. Schreibe **nie** in einen Kanalordner, in einen Mandatsordner, auf den der Mandant Zugriff hat, oder in den Ordner einer anderen Akte. Wenn du den richtigen Ordner nicht findest, schreibe nichts und sage das.
+Schreibe nur in den Ordner `Claude-Gedächtnis` der aktuellen Akte. Schreibe dort nur in `CLAUDE.md`, `archiv/` und die eigene Datei in `log/`.
+
+Schreibe **nie**:
+- in den Kanalordner selbst oder einen anderen Unterordner davon (diese Dokumente gehören Actaport),
+- in den Kanalordner einer anderen Akte,
+- in einen Ordner, auf den der Mandant oder andere Externe Zugriff haben.
+
+Lege nie selbst Teams, Kanäle oder OneDrive-Verknüpfungen an. Wenn du den richtigen Ordner nicht findest, schreibe nichts und sage das.
 
 ## Verschwiegenheit
 
