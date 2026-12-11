@@ -3,7 +3,7 @@ name: aktenwissen
 description: "Gedächtnis pro Akte: Stand einer Akte aus dem Ordner „Claude-Gedächtnis“ im Teams-Kanal der Akte laden, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen, sobald eine Akte, ein Aktenzeichen, ein Mandant oder ein Mandat genannt wird und Kontext hilft, und bei: /aktenwissen, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren, Gedächtnis speichern, in die Akte nachtragen."
 license: "MIT"
 metadata:
-  lipa-version: "2.0.0"
+  lipa-version: "2.0.1"
   status: "Pilot"
 ---
 # Gedächtnis pro Akte (/aktenwissen)
@@ -18,7 +18,7 @@ Jede Akte hat in Actaport einen Teams-Kanal in einem der Teams `COLLAB_DMT`, `CO
 
 ```
 OneDrive (lokal unter ~/Library/CloudStorage/)
-└── <Aktenzeichen> <Name>/                  ← Kanalordner, per OneDrive verknüpft
+└── COLLAB_<Team> - <Aktenzeichen> <Name>/  ← Kanalordner, per OneDrive verknüpft
     ├── …                                   ← Dokumente aus Actaport: nicht ändern
     └── Claude-Gedächtnis/
         ├── CLAUDE.md                       ← Zusammenfassung mit Marker
@@ -29,6 +29,7 @@ OneDrive (lokal unter ~/Library/CloudStorage/)
 ```
 
 - **Aktenzeichen:** Format `NNNNN-JJ`, also laufende Nummer mit 5 Stellen, Bindestrich, Jahr mit 2 Stellen. Beispiel: `00123-26`. Schreibt der Nutzer eine andere Form (zum Beispiel `123/26`), wandle sie in dieses Format um.
+- **Name des Kanalordners:** Eine OneDrive-Verknüpfung heißt `<Team> - <Kanalname>`, zum Beispiel `COLLAB_DMT - 14615-26 Muster GmbH`. Der Kanalname ist der Teil nach `<Team> - `.
 - `CLAUDE.md` beginnt mit diesem Kopf:
 
 ```markdown
@@ -49,7 +50,11 @@ Mache die Prüfungen nacheinander. Wenn eine Prüfung fehlschlägt, stoppe und t
    - **Ist der Connector nicht verbunden oder liefert er keinen Namen:** In der Kanzlei entspricht der Kurzname des macOS-Benutzerordners (`/Users/<kurzname>/`) dem Nachnamen. Nimm diesen Kurznamen ohne Rückfrage als Nachnamen. Den Vornamen kennst du dann nicht. Frage einmal danach, bevor du eine neue Gedächtnisdatei anlegst. Ist der Kurzname offensichtlich kein Nachname (zum Beispiel `admin`, `user`, `test` oder eine Zahl), frage einmal nach dem vollen Namen.
    - **Dateiname:** Schreibe den Nachnamen klein, ohne Leerzeichen, Umlaute als ae, oe, ue, ß als ss. Beispiel: „Müller“ wird `mueller`.
    - **Namensgleichheit prüfen.** Liegt in `log/` schon eine Datei `JJJJ-MM-TT_<nachname>.md`, vergleiche die Zeile `autor:` mit dem vollen Namen des Nutzers. Gehört die Datei einer anderen Person, hänge den ersten Buchstaben des Vornamens an, zum Beispiel `mueller-a`, und nutze diese Form für alle weiteren Dateien dieser Person. Fehlt die Zeile `autor:` und kannst du es nicht klären, frage den Nutzer, ob die Datei von ihm stammt.
-3. **Kanalordner suchen.** Suche einen Ordner, dessen Name mit dem Aktenzeichen beginnt. Prüfe nur den Anfang des Namens, nicht den ganzen Namen. Suche hier:
+3. **Kanalordner suchen.** Suche einen Ordner, dessen Name mit einem dieser Muster beginnt:
+   - `COLLAB_DMT - <Aktenzeichen>`, `COLLAB_CF - <Aktenzeichen>` oder `COLLAB_BR - <Aktenzeichen>` (OneDrive-Verknüpfung),
+   - `<Aktenzeichen>` (Ordner in einer synchronisierten Bibliothek).
+
+   Prüfe nur den Anfang des Namens, nicht den ganzen Namen. Beispiel für die Prüfung im Terminal: `ls ~/Library/CloudStorage/OneDrive-*/ | grep -E '^(COLLAB_(DMT|CF|BR) - )?<Aktenzeichen>'`. Suche hier:
    - in der obersten Ebene jedes Ordners `~/Library/CloudStorage/OneDrive-*/` (hier liegen Verknüpfungen),
    - in den Ordnern `~/Library/CloudStorage/OneDrive-*/COLLAB_*/` und `~/Library/CloudStorage/*COLLAB_*/` (hier liegt der Ordner, wenn jemand die ganze Bibliothek synchronisiert),
    - in den Ordnern, die für diese Sitzung freigegeben sind.
@@ -68,7 +73,7 @@ Hinweis an den Nutzer, nur wenn Dateien fehlen oder alt wirken: OneDrive muss la
 
 1. Frage: „Für die Akte <Aktenzeichen> gibt es noch kein Gedächtnis. Soll ich es anlegen?“ Bei Nein: stoppe.
 2. Lege im Kanalordner `Claude-Gedächtnis/` und darin `log/` an.
-3. Erstelle `CLAUDE.md` einmalig. Nutze dafür nur, was in dieser Sitzung vorliegt: Angaben des Nutzers, Dokumente, Daten aus Actaport. Wenn wenig vorliegt, lege die Abschnitte leer an. Erfinde nichts. Nimm als Überschrift den Namen des Kanalordners.
+3. Erstelle `CLAUDE.md` einmalig. Nutze dafür nur, was in dieser Sitzung vorliegt: Angaben des Nutzers, Dokumente, Daten aus Actaport. Wenn wenig vorliegt, lege die Abschnitte leer an. Erfinde nichts. Nimm als Überschrift den Kanalnamen (ohne `<Team> - `).
 4. Setze `zusammengefasst_bis: –`.
 
 ## Gedächtnis laden
@@ -110,7 +115,7 @@ Danach gilt „Während der Arbeit: laufend festhalten“.
 Gliederung von `CLAUDE.md` unter dem Kopf:
 
 ```markdown
-# <Name des Kanalordners>
+# <Kanalname>
 
 ## Mandat
 Parteien, Gegenseite, Ziel, Zuständigkeiten.

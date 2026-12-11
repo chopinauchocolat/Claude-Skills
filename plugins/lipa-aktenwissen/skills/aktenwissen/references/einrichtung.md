@@ -65,7 +65,7 @@ Die Verknüpfung im OneDrive fehlt.
 > Der Kanal „<Kanalname>“ im Team <Team> existiert. Er ist aber noch nicht mit deinem OneDrive verknüpft. So verknüpfst du ihn:
 > 1. Öffne in Teams den Kanal „<Kanalname>“ und klicke auf „Dateien“. [Oder öffne diesen Link: <webUrl>]
 > 2. Klicke auf „Verknüpfung zu OneDrive hinzufügen“ (im Browser: „Verknüpfung zu ‚Meine Dateien‘ hinzufügen“).
-> 3. Warte einige Minuten. Im Finder erscheint der Ordner unter „OneDrive – lindenpartners PartmbB“.
+> 3. Warte einige Minuten. Im Finder erscheint der Ordner „<Team> - <Kanalname>“ unter „OneDrive – lindenpartners PartmbB“.
 > 4. Starte danach `/aktenwissen <Aktenzeichen>` neu.
 
 3. Stoppe.
