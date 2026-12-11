@@ -70,6 +70,8 @@ Die Verknüpfung im OneDrive fehlt.
 
 3. Stoppe.
 
+**Sonderfall: Der Nutzer sieht den Ordner im Finder.** Dann ist der Ordner vermutlich leer. Die Dateisuche findet leere Ordner nicht. Nimm den Pfad `~/Library/CloudStorage/OneDrive-lindenpartnersPartmbB/<Team> - <Kanalname>/`. Team und Kanalname kommen genau so aus `teams_list_channels`. Gehe zurück zu `SKILL.md`, Schritt 4. Wenn du Team und Kanalname nicht aus dem Connector hast, frage nach dem genauen Ordnernamen im Finder. Rate den Namen nicht. Ein falscher Name legt einen neuen Ordner im persönlichen OneDrive an.
+
 Füge bei Fall B diesen Hinweis an, wenn der Nutzer sagt, dass er die Verknüpfung schon angelegt hat:
 - OneDrive muss laufen. Prüfe das Wolkensymbol in der Menüleiste.
 - Der Abgleich kann einige Minuten dauern.
