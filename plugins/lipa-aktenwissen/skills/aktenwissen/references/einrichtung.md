@@ -57,10 +57,13 @@ Stoppe.
 
 ## Fall B: Kanal da, aber kein Ordner im OneDrive
 
-Die Verknüpfung im OneDrive fehlt.
+Die Dateisuche hat keinen Treffer. Der Kanalordner fehlt im OneDrive, oder er ist leer. Leere Ordner findet die Dateisuche mit Mustern nicht.
 
-1. Wenn der Connector `sharepoint_folder_search` hat: Suche den Ordner mit dem Kanalnamen. Wenn du genau einen Treffer im Team aus Schritt 2 findest, nimm seinen Link (`webUrl`). Sonst nimm keinen Link.
-2. Sage dem Nutzer:
+1. Prüfe, ob der Ordner existiert: Rufe die Dateisuche mit dem Muster `*` auf und setze als Suchordner (`path`) genau `/Users/<kurzname>/Library/CloudStorage/OneDrive-lindenpartnersPartmbB/<Team> - <Kanalname>`. Schreibe den Pfad voll aus, ohne `~`. Team und Kanalname nimmst du genau so aus `teams_list_channels`.
+   - Ergebnis „keine Dateien“ oder Dateien: Der Ordner existiert. Nimm diesen Pfad als Kanalordner und gehe zu `SKILL.md`, Schritt 4.
+   - Fehler „Directory does not exist“: Die Verknüpfung fehlt. Weiter mit Punkt 2.
+2. Wenn der Connector `sharepoint_folder_search` hat: Suche den Ordner mit dem Kanalnamen. Wenn du genau einen Treffer im Team aus Schritt 2 findest, nimm seinen Link (`webUrl`). Sonst nimm keinen Link.
+3. Sage dem Nutzer:
 
 > Der Kanal „<Kanalname>“ im Team <Team> existiert. Er ist aber noch nicht mit deinem OneDrive verknüpft. So verknüpfst du ihn:
 > 1. Öffne in Teams den Kanal „<Kanalname>“ und klicke auf „Dateien“. [Oder öffne diesen Link: <webUrl>]
@@ -68,7 +71,9 @@ Die Verknüpfung im OneDrive fehlt.
 > 3. Warte einige Minuten. Im Finder erscheint der Ordner „<Team> - <Kanalname>“ unter „OneDrive – lindenpartners PartmbB“.
 > 4. Starte danach `/aktenwissen <Aktenzeichen>` neu.
 
-3. Stoppe.
+4. Stoppe.
+
+Wenn du Team und Kanalname nicht aus dem Connector hast, kannst du Punkt 1 nicht prüfen. Frage dann nach dem genauen Ordnernamen im Finder und prüfe diesen Namen wie in Punkt 1. Rate den Namen nicht. Schreibe nie in einen Pfad, den die Prüfung nicht bestätigt hat. Ein falscher Name legt einen neuen Ordner im persönlichen OneDrive an.
 
 Füge bei Fall B diesen Hinweis an, wenn der Nutzer sagt, dass er die Verknüpfung schon angelegt hat:
 - OneDrive muss laufen. Prüfe das Wolkensymbol in der Menüleiste.

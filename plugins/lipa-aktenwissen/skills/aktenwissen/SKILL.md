@@ -3,7 +3,7 @@ name: aktenwissen
 description: "Gedächtnis pro Akte: Stand einer Akte aus dem Ordner „Claude-Gedächtnis“ im Teams-Kanal der Akte laden, laufend in der eigenen Gedächtnisdatei festhalten und die Zusammenfassung CLAUDE.md aktuell halten. Auslösen, sobald eine Akte, ein Aktenzeichen, ein Mandant oder ein Mandat genannt wird und Kontext hilft, und bei: /aktenwissen, Gedächtnis der Akte laden, Aktengedächtnis, Stand der Akte, was ist bisher passiert, halte das fest, für die Akte notieren, Gedächtnis speichern, in die Akte nachtragen."
 license: "MIT"
 metadata:
-  lipa-version: "2.0.1"
+  lipa-version: "2.0.2"
   status: "Pilot"
 ---
 # Gedächtnis pro Akte (/aktenwissen)
@@ -50,24 +50,33 @@ Mache die Prüfungen nacheinander. Wenn eine Prüfung fehlschlägt, stoppe und t
    - **Ist der Connector nicht verbunden oder liefert er keinen Namen:** In der Kanzlei entspricht der Kurzname des macOS-Benutzerordners (`/Users/<kurzname>/`) dem Nachnamen. Nimm diesen Kurznamen ohne Rückfrage als Nachnamen. Den Vornamen kennst du dann nicht. Frage einmal danach, bevor du eine neue Gedächtnisdatei anlegst. Ist der Kurzname offensichtlich kein Nachname (zum Beispiel `admin`, `user`, `test` oder eine Zahl), frage einmal nach dem vollen Namen.
    - **Dateiname:** Schreibe den Nachnamen klein, ohne Leerzeichen, Umlaute als ae, oe, ue, ß als ss. Beispiel: „Müller“ wird `mueller`.
    - **Namensgleichheit prüfen.** Liegt in `log/` schon eine Datei `JJJJ-MM-TT_<nachname>.md`, vergleiche die Zeile `autor:` mit dem vollen Namen des Nutzers. Gehört die Datei einer anderen Person, hänge den ersten Buchstaben des Vornamens an, zum Beispiel `mueller-a`, und nutze diese Form für alle weiteren Dateien dieser Person. Fehlt die Zeile `autor:` und kannst du es nicht klären, frage den Nutzer, ob die Datei von ihm stammt.
-3. **Kanalordner suchen.** Suche einen Ordner, dessen Name mit einem dieser Muster beginnt:
-   - `COLLAB_DMT - <Aktenzeichen>`, `COLLAB_CF - <Aktenzeichen>` oder `COLLAB_BR - <Aktenzeichen>` (OneDrive-Verknüpfung),
-   - `<Aktenzeichen>` (Ordner in einer synchronisierten Bibliothek).
+3. **Kanalordner suchen.** Nutze dafür **nur die Dateisuche** (Glob), **nicht die Shell**. Die Shell läuft in einer isolierten Umgebung und sieht OneDrive-Verknüpfungen nicht zuverlässig. Ein `ls` ohne Treffer beweist darum nichts.
 
-   Prüfe nur den Anfang des Namens, nicht den ganzen Namen. Beispiel für die Prüfung im Terminal: `ls ~/Library/CloudStorage/OneDrive-*/ | grep -E '^(COLLAB_(DMT|CF|BR) - )?<Aktenzeichen>'`. Suche hier:
-   - in der obersten Ebene jedes Ordners `~/Library/CloudStorage/OneDrive-*/` (hier liegen Verknüpfungen),
-   - in den Ordnern `~/Library/CloudStorage/OneDrive-*/COLLAB_*/` und `~/Library/CloudStorage/*COLLAB_*/` (hier liegt der Ordner, wenn jemand die ganze Bibliothek synchronisiert),
-   - in den Ordnern, die für diese Sitzung freigegeben sind.
+   Die Dateisuche liefert nur Dateien, keine Ordner. Darum endet jedes Muster auf `/**`. Suche im Ordner `~/Library/CloudStorage` mit diesen Mustern, in dieser Reihenfolge, bis eines einen Treffer hat:
+   1. `OneDrive-*/COLLAB_* - <Aktenzeichen>*/**` (OneDrive-Verknüpfung, Name `<Team> - <Kanalname>`)
+   2. `OneDrive-*/<Aktenzeichen>*/**`
+   3. `*/COLLAB_*/<Aktenzeichen>*/**` (synchronisierte Bibliothek)
 
-   Suche nicht tiefer. Lies dabei keine anderen Kanalordner.
-   - **Ein Treffer:** weiter mit Schritt 4.
-   - **Mehr als ein Treffer:** Nenne die Treffer und frage, welcher richtig ist.
-   - **Kein Treffer, oder du kannst `~/Library/CloudStorage/` nicht lesen:** Lies `references/einrichtung.md` und folge den Schritten dort. Wenn die Einrichtung fertig ist, beginne wieder bei Schritt 3.
+   Der Kanalordner ist der Pfadteil bis zum Ordner mit dem Aktenzeichen im Namen. Lies dabei keine Dateien anderer Kanalordner.
+   - **Treffer in genau einem Kanalordner:** weiter mit Schritt 4.
+   - **Treffer in mehr als einem Kanalordner:** Nenne die Ordner und frage, welcher richtig ist.
+   - **Kein Treffer:** Der Kanalordner fehlt oder ist leer. Weiter mit „Einrichtung“ unten.
 4. **Gedächtnisordner prüfen.** Prüfe, ob der Kanalordner einen Unterordner `Claude-Gedächtnis` enthält.
    - Ja: weiter mit „Gedächtnis laden“.
    - Nein: weiter mit „Neues Gedächtnis anlegen“.
 
 Hinweis an den Nutzer, nur wenn Dateien fehlen oder alt wirken: OneDrive muss laufen. Sonst ist der lokale Stand nicht aktuell.
+
+## Einrichtung
+
+Lies die Datei `references/einrichtung.md`. Sie liegt im Basisverzeichnis dieses Skills. Das System nennt dir das Basisverzeichnis beim Laden des Skills. Lies die Datei mit dem Lese-Werkzeug über den vollen Pfad und folge den Schritten dort. Wenn die Einrichtung fertig ist, beginne wieder bei Schritt 3.
+
+Nur wenn du die Datei nicht lesen kannst, gilt diese Kurzfassung:
+1. Prüfe mit `teams_list_teams` und `teams_list_channels` (Microsoft-365-Connector), ob es in `COLLAB_DMT`, `COLLAB_CF` oder `COLLAB_BR` einen Kanal gibt, dessen Name mit dem Aktenzeichen beginnt.
+2. **Kein Kanal:** Sage dem Nutzer: Akte in Actaport bearbeiten, Team wählen, Kanalname `<Aktenzeichen> <Name>`, speichern, danach `/aktenwissen` neu starten. Stoppe.
+3. **Kanal da:** Der Kanalordner ist vielleicht nur leer. Die Dateisuche findet leere Ordner mit Mustern nicht. Prüfe, ob der Ordner existiert: Rufe die Dateisuche mit dem Muster `*` auf und setze als Suchordner (`path`) genau `/Users/<kurzname>/Library/CloudStorage/OneDrive-lindenpartnersPartmbB/<Team> - <Kanalname>`. Schreibe den Pfad voll aus, ohne `~`. Team und Kanalname nimmst du genau so aus `teams_list_channels`.
+   - Ergebnis „keine Dateien“ oder Dateien: Der Ordner existiert. Nimm diesen Pfad als Kanalordner und gehe zu `SKILL.md`, Schritt 4.
+   - Fehler „Directory does not exist“: Die Verknüpfung fehlt. Sage dem Nutzer: In Teams den Kanal öffnen, „Dateien“, „Verknüpfung zu OneDrive hinzufügen“, einige Minuten warten, `/aktenwissen` neu starten. Stoppe.
 
 ## Neues Gedächtnis anlegen
 
