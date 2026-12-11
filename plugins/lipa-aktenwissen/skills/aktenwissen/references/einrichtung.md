@@ -59,7 +59,7 @@ Stoppe.
 
 Die Dateisuche hat keinen Treffer. Der Kanalordner fehlt im OneDrive, oder er ist leer. Leere Ordner findet die Dateisuche mit Mustern nicht.
 
-1. Prüfe, ob der Ordner existiert: Rufe die Dateisuche mit dem Muster `*` auf und setze als Suchordner (`path`) genau `~/Library/CloudStorage/OneDrive-lindenpartnersPartmbB/<Team> - <Kanalname>`. Team und Kanalname nimmst du genau so aus `teams_list_channels`.
+1. Prüfe, ob der Ordner existiert: Rufe die Dateisuche mit dem Muster `*` auf und setze als Suchordner (`path`) genau `/Users/<kurzname>/Library/CloudStorage/OneDrive-lindenpartnersPartmbB/<Team> - <Kanalname>`. Schreibe den Pfad voll aus, ohne `~`. Team und Kanalname nimmst du genau so aus `teams_list_channels`.
    - Ergebnis „keine Dateien“ oder Dateien: Der Ordner existiert. Nimm diesen Pfad als Kanalordner und gehe zu `SKILL.md`, Schritt 4.
    - Fehler „Directory does not exist“: Die Verknüpfung fehlt. Weiter mit Punkt 2.
 2. Wenn der Connector `sharepoint_folder_search` hat: Suche den Ordner mit dem Kanalnamen. Wenn du genau einen Treffer im Team aus Schritt 2 findest, nimm seinen Link (`webUrl`). Sonst nimm keinen Link.
