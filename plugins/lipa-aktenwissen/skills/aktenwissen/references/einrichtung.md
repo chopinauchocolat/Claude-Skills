@@ -4,6 +4,8 @@ Lies diese Datei nur, wenn `SKILL.md` dich hierher schickt. Das ist der Fall, we
 
 Ziel: Finde heraus, was fehlt. Sage dem Nutzer genau einen nächsten Schritt. Stoppe dann.
 
+Läuft der Skill aus einer Projektanweisung: Wo unten „Starte `/aktenwissen <Aktenzeichen>` neu“ steht, sage stattdessen „Beginne einen neuen Chat in diesem Projekt“.
+
 Regeln für die ganze Einrichtung:
 - Schreibe nichts. Lege keine Ordner, Kanäle, Teams oder Verknüpfungen an.
 - Lies keine Dateien in fremden Kanälen. Du brauchst nur Namen von Teams und Kanälen.
