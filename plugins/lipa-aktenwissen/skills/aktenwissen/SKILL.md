@@ -66,11 +66,10 @@ Hinweis an den Nutzer, nur wenn Dateien fehlen oder alt wirken: OneDrive muss la
 
 ## Neues Gedächtnis anlegen
 
-1. Prüfe zuerst den alten Pilot-Ordner, wie in `references/einrichtung.md` unter „Alter Pilot-Ordner“ beschrieben.
-2. Frage: „Für die Akte <Aktenzeichen> gibt es noch kein Gedächtnis. Soll ich es anlegen?“ Bei Nein: stoppe.
-3. Lege im Kanalordner `Claude-Gedächtnis/` und darin `log/` an.
-4. Erstelle `CLAUDE.md` einmalig. Nutze dafür nur, was in dieser Sitzung vorliegt: Angaben des Nutzers, Dokumente, Daten aus Actaport. Wenn wenig vorliegt, lege die Abschnitte leer an. Erfinde nichts. Nimm als Überschrift den Namen des Kanalordners.
-5. Setze `zusammengefasst_bis: –`.
+1. Frage: „Für die Akte <Aktenzeichen> gibt es noch kein Gedächtnis. Soll ich es anlegen?“ Bei Nein: stoppe.
+2. Lege im Kanalordner `Claude-Gedächtnis/` und darin `log/` an.
+3. Erstelle `CLAUDE.md` einmalig. Nutze dafür nur, was in dieser Sitzung vorliegt: Angaben des Nutzers, Dokumente, Daten aus Actaport. Wenn wenig vorliegt, lege die Abschnitte leer an. Erfinde nichts. Nimm als Überschrift den Namen des Kanalordners.
+4. Setze `zusammengefasst_bis: –`.
 
 ## Gedächtnis laden
 

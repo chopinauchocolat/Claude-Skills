@@ -39,4 +39,4 @@ skills/aktenwissen/
 |---|---|
 | 1.0.0 | Erste Fassung. Ersetzt den Skill `mandatskontext` aus `lipa-recht`. |
 | 1.2.0 | Neuer Abschnitt „Später Aufruf: nachtragen“: Bei spätem Aufruf trägt Claude wichtige Inhalte aus dem bisherigen Gespräch in die eigene Gedächtnisdatei nach. |
-| 2.0.0 | Gedächtnis liegt jetzt im Teams-Kanal der Akte (`Claude-Gedächtnis`), nicht mehr in „Claude Memory (Pilot)“. Neue Referenz `references/einrichtung.md`: Prüfung von Ordnerzugriff, Kanal und Verknüpfung. Übernahme alter Pilot-Gedächtnisse per Kopie. |
+| 2.0.0 | Gedächtnis liegt jetzt im Teams-Kanal der Akte (`Claude-Gedächtnis`). Neue Referenz `references/einrichtung.md`: Prüfung von Ordnerzugriff, Kanal und Verknüpfung. |
