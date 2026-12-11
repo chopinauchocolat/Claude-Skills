@@ -4,23 +4,34 @@ Ein Skill: `aktenwissen` (Befehl `/aktenwissen <Aktenzeichen>`). Gemeinsames Tea
 
 ## Status
 
-Pilot. Eigener Skill von Linden Partners, kein Upstream.
+Pilot. Eigener Skill von lindenpartners, kein Upstream.
 
 ## Funktion
 
-- Gedächtnis im SharePoint-Ordner „Claude Memory (Pilot)“, per OneDrive auf dem Mac verknüpft.
-- Pro Akte ein Ordner, Name beginnt mit dem Aktenzeichen.
+- Jede Akte hat in Actaport einen Teams-Kanal in `COLLAB_DMT`, `COLLAB_CF` oder `COLLAB_BR`. Der Kanalname beginnt mit dem Aktenzeichen `NNNNN-JJ`.
+- Das Gedächtnis liegt im Dateiordner des Kanals im Unterordner `Claude-Gedächtnis`.
 - `CLAUDE.md`: Zusammenfassung mit Marker `zusammengefasst_bis`.
 - `log/JJJJ-MM-TT_<nachname>.md`: eine Gedächtnisdatei pro Nutzer und Tag. Claude ergänzt sie laufend, ohne Nachfrage.
 - `archiv/`: Vor jeder neuen Zusammenfassung kommt die alte `CLAUDE.md` hierher. Alte Stände bleiben abrufbar.
 - Keine Sperrdateien. Jeder Nutzer schreibt nur in seine eigene Datei.
+- Fehlt der Kanalordner, liest Claude `references/einrichtung.md`. Claude prüft dann, ob der Kanal existiert, und nennt dem Nutzer den nächsten Schritt.
+
+## Aufbau des Skills
+
+```
+skills/aktenwissen/
+├── SKILL.md                 ← normaler Ablauf
+└── references/
+    └── einrichtung.md       ← nur bei fehlendem Kanalordner
+```
 
 ## Voraussetzungen pro Nutzer
 
 1. OneDrive läuft.
-2. SharePoint-Recht auf „Claude Memory (Pilot)“.
-3. Ordner in OneDrive verknüpft (empfohlen: immer offline verfügbar).
-4. Ordner in Claude freigegeben: „+“ → „Ordner hinzufügen“ → Ordner wählen.
+2. Mitglied in `COLLAB_DMT`, `COLLAB_CF` und `COLLAB_BR`.
+3. Kanalordner der Akte in OneDrive verknüpft („Verknüpfung zu OneDrive hinzufügen“).
+4. OneDrive-Ordner (oder der Kanalordner) in Claude freigegeben: „+“ → „Ordner hinzufügen“.
+5. Für die Prüfung in Teams: Microsoft-365-Connector (lokal) mit den Berechtigungen `Team.ReadBasic.All` und `Channel.ReadBasic.All`, Claude Desktop ab 1.32885.1. Ohne diese Berechtigungen fragt Claude den Nutzer.
 
 ## Versionen
 
@@ -28,3 +39,4 @@ Pilot. Eigener Skill von Linden Partners, kein Upstream.
 |---|---|
 | 1.0.0 | Erste Fassung. Ersetzt den Skill `mandatskontext` aus `lipa-recht`. |
 | 1.2.0 | Neuer Abschnitt „Später Aufruf: nachtragen“: Bei spätem Aufruf trägt Claude wichtige Inhalte aus dem bisherigen Gespräch in die eigene Gedächtnisdatei nach. |
+| 2.0.0 | Gedächtnis liegt jetzt im Teams-Kanal der Akte (`Claude-Gedächtnis`), nicht mehr in „Claude Memory (Pilot)“. Neue Referenz `references/einrichtung.md`: Prüfung von Ordnerzugriff, Kanal und Verknüpfung. Übernahme alter Pilot-Gedächtnisse per Kopie. |
