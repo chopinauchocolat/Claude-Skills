@@ -1,6 +1,6 @@
 {
   "name": "lipa-aktenwissen",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Gemeinsames Teamgedächtnis pro Akte (Pilot): Gedächtnis im Teams-Kanal der Akte laden, laufend festhalten, Zusammenfassung mit Archiv. Befehl /aktenwissen.",
   "author": { "name": "lindenpartners IT" },
   "license": "MIT",
