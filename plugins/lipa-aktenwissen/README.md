@@ -41,4 +41,4 @@ skills/aktenwissen/
 | 1.2.0 | Neuer Abschnitt „Später Aufruf: nachtragen“: Bei spätem Aufruf trägt Claude wichtige Inhalte aus dem bisherigen Gespräch in die eigene Gedächtnisdatei nach. |
 | 2.0.0 | Gedächtnis liegt jetzt im Teams-Kanal der Akte (`Claude-Gedächtnis`). Neue Referenz `references/einrichtung.md`: Prüfung von Ordnerzugriff, Kanal und Verknüpfung. |
 | 2.0.1 | Kanalordner wird auch unter dem Namen der OneDrive-Verknüpfung `<Team> - <Kanalname>` gefunden, zum Beispiel `COLLAB_DMT - 14615-26 …`. |
-| 2.0.2 | Suche nur noch über die Dateisuche mit festen Mustern auf `/**`, nicht über die Shell. Leerer Kanalordner: Pfad aus Team und Kanalname. Kurzfassung der Einrichtung in der SKILL.md, falls `references/einrichtung.md` nicht lesbar ist. |
+| 2.0.2 | Suche nur noch über die Dateisuche mit festen Mustern auf `/**`, nicht über die Shell. Leerer Kanalordner: Pfad aus Team und Kanalname, Prüfung über die Dateisuche mit diesem Pfad als Suchordner (leer = existiert, Fehler = fehlt). Kurzfassung der Einrichtung in der SKILL.md, falls `references/einrichtung.md` nicht lesbar ist. |

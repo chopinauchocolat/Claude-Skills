@@ -74,9 +74,9 @@ Lies die Datei `references/einrichtung.md`. Sie liegt im Basisverzeichnis dieses
 Nur wenn du die Datei nicht lesen kannst, gilt diese Kurzfassung:
 1. Prüfe mit `teams_list_teams` und `teams_list_channels` (Microsoft-365-Connector), ob es in `COLLAB_DMT`, `COLLAB_CF` oder `COLLAB_BR` einen Kanal gibt, dessen Name mit dem Aktenzeichen beginnt.
 2. **Kein Kanal:** Sage dem Nutzer: Akte in Actaport bearbeiten, Team wählen, Kanalname `<Aktenzeichen> <Name>`, speichern, danach `/aktenwissen` neu starten. Stoppe.
-3. **Kanal da:** Frage den Nutzer, ob er im Finder unter „OneDrive – lindenpartners PartmbB“ den Ordner `<Team> - <Kanalname>` sieht.
-   - Nein: Sage: In Teams den Kanal öffnen, „Dateien“, „Verknüpfung zu OneDrive hinzufügen“, einige Minuten warten, `/aktenwissen` neu starten. Stoppe.
-   - Ja: Der Ordner ist leer. Die Dateisuche findet leere Ordner nicht. Nimm den Pfad `~/Library/CloudStorage/OneDrive-lindenpartnersPartmbB/<Team> - <Kanalname>/` mit dem genauen Namen aus `teams_list_channels`. Weiter mit Schritt 4.
+3. **Kanal da:** Der Kanalordner ist vielleicht nur leer. Die Dateisuche findet leere Ordner mit Mustern nicht. Prüfe, ob der Ordner existiert: Rufe die Dateisuche mit dem Muster `*` auf und setze als Suchordner (`path`) genau `~/Library/CloudStorage/OneDrive-lindenpartnersPartmbB/<Team> - <Kanalname>`. Team und Kanalname nimmst du genau so aus `teams_list_channels`.
+   - Ergebnis „keine Dateien“ oder Dateien: Der Ordner existiert. Nimm diesen Pfad als Kanalordner und gehe zu `SKILL.md`, Schritt 4.
+   - Fehler „Directory does not exist“: Die Verknüpfung fehlt. Sage dem Nutzer: In Teams den Kanal öffnen, „Dateien“, „Verknüpfung zu OneDrive hinzufügen“, einige Minuten warten, `/aktenwissen` neu starten. Stoppe.
 
 ## Neues Gedächtnis anlegen
 
